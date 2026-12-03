@@ -1,148 +1,88 @@
-import { useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Points, PointMaterial } from '@react-three/drei';
-import * as THREE from 'three';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-
-function DataParticles() {
-  const ref = useRef<THREE.Points>(null!);
-  const count = 800; // Significantly reduced for lag-free performance
-  
-  const positions = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 20;
-    }
-    return pos;
-  }, [count]);
-
-  useFrame((state) => {
-    if (ref.current) {
-      // Extremely lightweight continuous rotation
-      ref.current.rotation.y = state.clock.elapsedTime * 0.03;
-      ref.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.05) * 0.03;
-    }
-  });
-
-  return (
-    <Points ref={ref} positions={positions} stride={3} frustumCulled={true}>
-      <PointMaterial
-        transparent
-        color="#3B82F6"
-        size={0.035}
-        sizeAttenuation={true}
-        depthWrite={false}
-        opacity={0.4}
-      />
-    </Points>
-  );
-}
+import { profile } from '../data';
 
 export default function Hero({ scrollY }: { scrollY: number }) {
   const { scrollYProgress } = useScroll();
-  const yBg = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const opacityText = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-  const yText = useTransform(scrollYProgress, [0, 0.2], ["0%", "20%"]);
-  const scaleText = useTransform(scrollYProgress, [0, 0.2], [1, 0.9]);
-  
+  const imageY = useTransform(scrollYProgress, [0, 0.25], ['0%', '12%']);
+  const fade = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
+
   return (
-    <section id="home" className="relative w-full h-screen flex items-center justify-center overflow-hidden perspective-1000">
-      {/* 3D Background with Parallax */}
-      <motion.div style={{ y: yBg }} className="absolute inset-0 z-0">
-        <Canvas camera={{ position: [0, 0, 5], fov: 60 }} dpr={[1, 1.5]} performance={{ min: 0.5 }}>
-          <ambientLight intensity={0.5} />
-          <DataParticles />
-        </Canvas>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background pointer-events-none" />
-      </motion.div>
+    <section id="home" className="relative min-h-screen overflow-hidden bg-page-glow">
+      <div className="absolute inset-0 bg-[linear-gradient(120deg,transparent_40%,rgba(15,118,110,0.06)_100%)]" />
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 text-center lg:text-left flex flex-col lg:flex-row items-center justify-between">
-        <motion.div 
-          style={{ opacity: opacityText, y: yText, scale: scaleText }}
-          initial={{ opacity: 0, rotateX: 20, z: -100 }}
-          animate={{ opacity: 1, rotateX: 0, z: 0 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:w-1/2 flex flex-col items-center lg:items-start"
-        >
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
-            className="inline-block px-4 py-1.5 mb-6 rounded-full border border-white/10 bg-white/5 backdrop-blur-md"
+      <div className="relative mx-auto max-w-6xl px-6 pt-28 pb-16 md:pt-32 md:pb-20 min-h-screen flex flex-col justify-center">
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+          <motion.div
+            style={{ opacity: fade }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="text-sm font-mono tracking-wider text-accent">Heinn Htet Zan</span>
+            <p className="font-display text-4xl sm:text-5xl md:text-6xl text-ink mb-4">
+              {profile.name}
+            </p>
+            <p className="section-label mb-6">
+              {profile.title} · {profile.location}
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05] text-ink max-w-xl mb-6">
+              Software that feels{' '}
+              <em className="text-teal not-italic">clear</em>, fast, and ready to ship.
+            </h1>
+            <p className="text-lg text-muted max-w-lg leading-relaxed mb-10">
+              {profile.tagline}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href="#repositories"
+                className="inline-flex justify-center px-7 py-3.5 bg-ink text-paper font-semibold hover:bg-teal transition-colors"
+              >
+                View repositories
+              </motion.a>
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href="#contact"
+                className="inline-flex justify-center px-7 py-3.5 border border-ink/20 text-ink font-semibold hover:border-teal hover:text-teal transition-colors bg-paper/60"
+              >
+                Contact
+              </motion.a>
+            </div>
           </motion.div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight drop-shadow-2xl">
-            Delivering <br className="hidden lg:block"/>
-            <span className="text-gradient-data">scalable data</span> <br className="hidden lg:block"/>
-            <span className="text-gradient-ai">solutions.</span>
-          </h1>
-          <p className="text-lg md:text-xl text-accent-dim mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed text-shadow">
-            Cloud-Native Data Engineer passionate about transforming complex data into actionable intelligence. Bridging the gap between robust software architecture and innovative machine learning to deliver measurable business value.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-6">
-            <motion.a 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href="#projects" 
-              className="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-accent hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all w-full sm:w-auto"
-            >
-              Explore Projects
-            </motion.a>
-            <motion.a 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href="#about" 
-              className="px-8 py-4 border border-white/20 text-white font-semibold rounded-full hover:bg-white/10 transition-colors w-full sm:w-auto flex items-center justify-center backdrop-blur-sm hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]"
-            >
-              My Journey
-            </motion.a>
-          </div>
-        </motion.div>
 
-        {/* Profile Image Section */}
-        <motion.div 
-          style={{ opacity: opacityText, y: useTransform(scrollYProgress, [0, 0.2], ["0%", "40%"]) }}
-          initial={{ opacity: 0, scale: 0.5, rotateY: 30 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:w-1/2 mt-16 lg:mt-0 flex justify-center lg:justify-end"
-        >
-          <div className="relative w-56 h-56 md:w-72 md:h-72 lg:w-96 lg:h-96 group perspective-1000">
-            {/* Glowing aura */}
-            <motion.div 
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 bg-gradient-to-tr from-data via-brand to-ai rounded-full blur-3xl opacity-40 group-hover:opacity-70 transition-opacity duration-700"
-            />
-            {/* Image container */}
-            <motion.div 
-              whileHover={{ scale: 1.05 }}
-              className="absolute inset-4 bg-surface/50 rounded-full border border-white/20 z-10 overflow-hidden shadow-2xl backdrop-blur-sm transition-transform duration-500 ease-out"
-            >
-              <img 
-                src="https://github.com/Koheinn.png" 
-                alt="Heinn Htet Zan" 
-                className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-700"
+          <motion.div
+            style={{ y: imageY, opacity: fade }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="relative"
+          >
+            <div className="absolute -inset-6 bg-gradient-to-br from-teal-soft/25 via-transparent to-night/10 blur-2xl" />
+            <div className="relative aspect-[4/5] max-w-md mx-auto lg:ml-auto overflow-hidden border border-line shadow-soft bg-mist">
+              <img
+                src={profile.avatar}
+                alt={profile.name}
+                className="h-full w-full object-cover"
               />
-            </motion.div>
-          </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 text-paper">
+                <p className="font-display text-2xl">Full-stack craft</p>
+                <p className="text-sm text-paper/80">React · Node · TypeScript</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-muted"
+          style={{ opacity: Math.max(0, 1 - scrollY / 260) }}
+        >
+          <span className="text-[11px] tracking-[0.28em] uppercase mb-2">Scroll</span>
+          <ArrowDown size={16} className="animate-bounce" />
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div 
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-accent-dim animate-bounce"
-        style={{ opacity: Math.max(0, 1 - scrollY / 300) }}
-      >
-        <span className="text-xs font-mono mb-2 tracking-widest uppercase">Scroll</span>
-        <ArrowDown size={20} />
-      </motion.div>
     </section>
   );
 }

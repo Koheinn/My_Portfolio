@@ -1,12 +1,26 @@
 import { Resend } from "resend";
 
-export default async function handler(req: any, res: any) {
+type ContactRequest = {
+  method?: string;
+  body?: {
+    name?: string;
+    email?: string;
+    message?: string;
+  };
+};
+
+type ContactResponse = {
+  status: (code: number) => ContactResponse;
+  json: (body: Record<string, unknown>) => void;
+};
+
+export default async function handler(req: ContactRequest, res: ContactResponse) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
   try {
-    const { name, email, message } = req.body;
+    const { name, email, message } = req.body ?? {};
 
     if (!name || !email || !message) {
       return res.status(400).json({ error: "Missing required fields" });
@@ -21,7 +35,7 @@ export default async function handler(req: any, res: any) {
     const resend = new Resend(resendApiKey);
 
     const response = await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>", // using Resend's test sender
+      from: "Portfolio Contact <onboarding@resend.dev>",
       to: "heinn2004@gmail.com",
       subject: `New Contact from ${name}`,
       html: `
@@ -29,9 +43,9 @@ export default async function handler(req: any, res: any) {
         <p><strong>Name:</strong> ${name}</p>
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br/>')}</p>
+        <p>${message.replace(/\n/g, "<br/>")}</p>
       `,
-      reply_to: email, // Set reply_to so the user can reply directly
+      reply_to: email,
     });
 
     if (response.error) {

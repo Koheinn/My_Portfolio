@@ -1,33 +1,33 @@
-# 🌌 Heinn Htet Zan's Portfolio
+# Heinn Htet Zan — Portfolio
 
-An immersive, intelligent digital portfolio highlighting the intersection of Data Engineering, AI, and Software Engineering. Built with modern React, Three.js, and Framer Motion.
+Software Engineer portfolio highlighting full-stack product work with React, Next.js, Node.js, and TypeScript — plus supporting AI/ML skills. Built with React, Vite, Three.js, and Framer Motion.
 
-## 🚀 Features
+## Features
 
-* **Dimension 1 — Identity:** Focuses on Cloud-Native Data Engineering, Machine Learning, and Software Architecture.
-* **Dimension 2 — Motion:** Smooth scroll choreography, horizontal scroll progress indicators, interactive 3D particle systems, and page transitions using Framer Motion.
-* **Dimension 3 — Depth:** Glass surfaces, spatial compositions, and high-performance React Three Fiber environments.
-* **Dimension 4 — Data:** Dynamic project fetching, advanced filtering, searching, and pagination of GitHub repositories.
-* **Dimension 5 — Communication:** Full-stack Express backend integrating the **Resend API** for direct contact form submissions.
+- **Identity** — Full-stack Software Engineer positioning with clear Bangkok-based contact details
+- **Motion** — Scroll choreography, progress indicators, and a lightweight 3D particle field
+- **Architecture** — Interactive product-architecture diagram (client → API → data → deploy)
+- **Projects** — Featured case studies plus live GitHub repository search, filter, and pagination
+- **Contact** — Express / Vercel API route with Resend email delivery
 
-## 🛠️ Technology Stack
+## Technology Stack
 
-* **Frontend:** React 18, TypeScript, Vite
-* **Backend:** Express, Node.js, Resend API
-* **Styling:** Tailwind CSS (Custom dark-first theme)
-* **3D & Animation:** Three.js, React Three Fiber, Framer Motion
-* **Data Visualization:** Recharts
-* **Icons:** Lucide React
+- **Frontend:** React 18, TypeScript, Vite
+- **Backend:** Express, Node.js, Resend API
+- **Styling:** Tailwind CSS
+- **3D & Animation:** Three.js, React Three Fiber, Framer Motion
+- **Data Visualization:** Recharts
+- **Icons:** Lucide React
 
-## 💻 Local Development
+## Local Development
 
 1. **Install dependencies:**
    ```bash
    npm install
    ```
 
-2. **Configure Environment:**
-   Create a `.env` file in the root directory and add your Resend API Key:
+2. **Configure environment:**
+   Create a `.env` file in the root directory:
    ```env
    RESEND_API_KEY=your_resend_api_key_here
    ```
@@ -42,20 +42,15 @@ An immersive, intelligent digital portfolio highlighting the intersection of Dat
    npm run build
    ```
 
-## 🐳 Docker Deployment (Render, Railway, etc.)
+## Docker Deployment
 
-This repository now uses a full-stack configuration and compiles both the Express backend and Vite frontend into a single deployment.
+```bash
+docker build -t portfolio .
+docker run -p 3000:3000 -e RESEND_API_KEY=your_key portfolio
+```
 
-1. **Build the Docker image:**
-   ```bash
-   docker build -t 5d-portfolio .
-   ```
-
-2. **Run the container locally:**
-   ```bash
-   docker run -p 3000:3000 -e RESEND_API_KEY=your_key 5d-portfolio
-   ```
-   *The application will be available at `http://localhost:3000`*
+App available at `http://localhost:3000`
 
 ---
-*Targeting AWS Certified Data Engineer Associate.*
+
+Software Engineer · Computer Science · Stamford International University

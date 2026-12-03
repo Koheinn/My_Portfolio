@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
 import About from './sections/About';
-import DataAI from './sections/DataAI';
+import Capabilities from './sections/Capabilities';
 import Ecosystem from './sections/Ecosystem';
 import Projects from './sections/Projects';
 import Journey from './sections/Journey';
@@ -23,17 +23,17 @@ function App() {
   return (
     <div className="relative w-full">
       <Navbar scrollY={scrollY} />
-      
+
       <main className="flex flex-col w-full">
         <Hero scrollY={scrollY} />
         <About />
-        <DataAI />
+        <Capabilities />
         <Ecosystem />
         <Projects />
         <Journey />
         <Contact />
       </main>
-      
+
       <Footer />
     </div>
   );
